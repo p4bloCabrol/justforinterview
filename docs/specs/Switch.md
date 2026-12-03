@@ -12,7 +12,7 @@ Writing a **controllable** component: one component, two possible owners of the 
 
 ```ts
 interface SwitchProps
-  extends Omit<React.ComponentPropsWithoutRef<'button'>, 'onChange' | 'value'> {
+  extends Omit<React.ComponentProps<'button'>, 'onChange' | 'value'> {
   checked?: boolean;                          // controlled
   defaultChecked?: boolean;                   // uncontrolled (default false)
   onCheckedChange?: (checked: boolean) => void;
@@ -77,7 +77,7 @@ Escribir un componente **controlable**: mismo componente, dos dueños posibles d
 
 ```ts
 interface SwitchProps
-  extends Omit<React.ComponentPropsWithoutRef<'button'>, 'onChange' | 'value'> {
+  extends Omit<React.ComponentProps<'button'>, 'onChange' | 'value'> {
   checked?: boolean;                          // controlado
   defaultChecked?: boolean;                   // no controlado (default false)
   onCheckedChange?: (checked: boolean) => void;
