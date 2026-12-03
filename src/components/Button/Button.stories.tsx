@@ -6,6 +6,7 @@ import { Button, BUTTON_VARIANT, BUTTON_SIZE } from './Button';
 const meta = {
     title: 'Components/Button',
     component: Button,
+    tags: ['autodocs'],
     args: { children: 'New', onClick: fn()},
 } satisfies Meta<typeof Button>
 

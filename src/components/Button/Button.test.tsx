@@ -212,6 +212,41 @@ describe('Button', () => {
       expect(container.querySelector('.jfi-spinner')).toBeInTheDocument();
     });
 
+    const Left = () => <svg data-testid="left-icon" aria-hidden="true" />;
+    const Right = () => <svg data-testid="right-icon" aria-hidden="true" />;
+
+    it.each([
+      { icons: 'no icons', left: undefined, right: undefined, side: 'start', replaced: null },
+      { icons: 'a left icon', left: <Left />, right: undefined, side: 'start', replaced: 'left-icon' },
+      { icons: 'a right icon', left: undefined, right: <Right />, side: 'end', replaced: 'right-icon' },
+      { icons: 'both icons', left: <Left />, right: <Right />, side: 'start', replaced: 'left-icon' },
+    ])('with $icons, shows exactly one spinner at the $side', ({ left, right, side, replaced }) => {
+      render(
+        <Button loading leftIcon={left} rightIcon={right}>
+          Pay
+        </Button>,
+      );
+      const button = screen.getByRole('button', { name: 'Pay' });
+      const spinners = button.querySelectorAll('.jfi-spinner');
+
+      expect(spinners).toHaveLength(1);
+      const edge = side === 'start' ? button.firstElementChild : button.lastElementChild;
+      expect(edge).toBe(spinners[0]);
+      if (replaced) expect(screen.queryByTestId(replaced)).not.toBeInTheDocument();
+    });
+
+    it('shows the icons again when loading ends', () => {
+      const { rerender } = render(
+        <Button loading leftIcon={<Left />}>
+          Pay
+        </Button>,
+      );
+      rerender(<Button leftIcon={<Left />}>Pay</Button>);
+
+      expect(screen.getByTestId('left-icon')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Pay' }).querySelector('.jfi-spinner')).toBeNull();
+    });
+
     it('does not call onClick when activated with the keyboard', async () => {
       const user = userEvent.setup();
       const onClick = vi.fn();

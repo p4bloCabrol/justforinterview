@@ -33,6 +33,10 @@ the action is in progress, the label is not "loading". The text keeps the access
 tells the user *which* action is running, and keeps the width stable. No user-facing "Loading…" string is
 hardcoded in the component.
 
+The spinner takes an icon's place, so there is only ever one: it replaces `rightIcon` when that is the only icon,
+and otherwise goes at the start (replacing `leftIcon` if there is one). Both positions are derived values
+(`spinnerOnLeft`, `spinnerOnRight`) computed before the JSX, so the template only reads them.
+
 `aria-busy`, `aria-disabled` and `data-loading` exist only while loading (`loading || undefined`). In HTML every
 attribute is a string, and the CSS selects `[data-loading]` by presence, so `data-loading="false"` would still match.
 
@@ -40,7 +44,7 @@ attribute is a string, and the CSS selects `[data-loading]` by presence, so `dat
 - Easier: focus is never lost during an async action; screen readers announce the busy state.
 - Easier: other components keep receiving the click event.
 - Harder: blocking is our code, not the browser's. It is covered by tests (mouse, Enter, Space, form submission).
-- With `leftIcon`/`rightIcon` and `loading`, both the icon and the spinner are shown.
+- While loading, the replaced icon is hidden; with both icons, only the right one stays visible.
 
 ---
 
@@ -79,6 +83,10 @@ curso es la acción, el texto no está "cargando". El texto mantiene el nombre a
 le dice al usuario *qué* acción corre y mantiene el ancho estable. El componente no tiene ningún "Cargando…" escrito
 a mano.
 
+El spinner ocupa el lugar de un ícono, así que nunca hay más de uno: reemplaza a `rightIcon` cuando es el único ícono,
+y si no va al principio (reemplazando a `leftIcon` si existe). Las dos posiciones son valores derivados
+(`spinnerOnLeft`, `spinnerOnRight`) calculados antes del JSX, así que el template sólo los lee.
+
 `aria-busy`, `aria-disabled` y `data-loading` existen sólo mientras carga (`loading || undefined`). En HTML todo
 atributo es texto, y el CSS selecciona `[data-loading]` por presencia, así que `data-loading="false"` también aplicaría.
 
@@ -86,4 +94,4 @@ atributo es texto, y el CSS selecciona `[data-loading]` por presencia, así que 
 - Más fácil: el foco nunca se pierde durante una acción asíncrona; el lector de pantalla anuncia que está ocupado.
 - Más fácil: los demás componentes siguen recibiendo el evento de clic.
 - Más difícil: el bloqueo es código nuestro, no del navegador. Lo cubren tests (mouse, Enter, Espacio, envío del form).
-- Con `leftIcon`/`rightIcon` y `loading`, se ven el ícono y el spinner a la vez.
+- Mientras carga, el ícono reemplazado no se ve; con los dos íconos, sólo queda visible el de la derecha.
