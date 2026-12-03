@@ -54,6 +54,8 @@ Docs, tooling, config and dependency PRs never get screenshots; skip this whole 
 4. **Ask Pablo before publishing** (it pushes to the public `pr-assets` branch):
    `node .claude/skills/pr-prep/scripts/publish.mjs --branch <head> --files <a.png,b.png>`
    It prints Markdown image links; put them under a `## Screenshots` section (a light | dark table reads well).
+   Each run **replaces** the branch's whole folder: when one image changes, republish every image the PR body
+   links, and add `?v=<n>` to the URLs so GitHub's raw cache doesn't serve the old one.
 
 ## 6. Review and open
 
