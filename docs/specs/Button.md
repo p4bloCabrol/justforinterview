@@ -14,7 +14,7 @@ Correctly typing a wrapper around a native element: extending its props without 
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends React.ComponentPropsWithoutRef<'button'> {
+interface ButtonProps extends React.ComponentProps<'button'> {
   variant?: ButtonVariant;   // default 'secondary'
   size?: ButtonSize;         // default 'md'
   loading?: boolean;         // shows a spinner, blocks clicks, keeps the width
@@ -22,8 +22,8 @@ interface ButtonProps extends React.ComponentPropsWithoutRef<'button'> {
   rightIcon?: React.ReactNode;
 }
 
-// React 18: forwardRef<HTMLButtonElement, ButtonProps>
-// React 19: ref as a regular prop — be ready to explain both
+// React 19: `ref` is a regular prop, so ComponentProps (which includes it) is the right type.
+// React 18 used ComponentPropsWithoutRef + forwardRef<HTMLButtonElement, ButtonProps>: know both.
 ```
 
 ## Requirements
@@ -80,7 +80,7 @@ Tipar bien un wrapper de un elemento nativo: extender sus props sin pisarlas, pa
 type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends React.ComponentPropsWithoutRef<'button'> {
+interface ButtonProps extends React.ComponentProps<'button'> {
   variant?: ButtonVariant;   // default 'secondary'
   size?: ButtonSize;         // default 'md'
   loading?: boolean;         // muestra spinner, bloquea clicks, mantiene el ancho
@@ -88,8 +88,8 @@ interface ButtonProps extends React.ComponentPropsWithoutRef<'button'> {
   rightIcon?: React.ReactNode;
 }
 
-// React 18: forwardRef<HTMLButtonElement, ButtonProps>
-// React 19: ref como prop normal — sabé explicar las dos
+// React 19: `ref` es una prop normal, así que ComponentProps (que la incluye) es el tipo correcto.
+// React 18 usaba ComponentPropsWithoutRef + forwardRef<HTMLButtonElement, ButtonProps>: sabé las dos.
 ```
 
 ## Requisitos

@@ -12,14 +12,14 @@ Really understanding controlled vs. uncontrolled (who owns the value), and wirin
 
 ```ts
 interface TextFieldProps
-  extends Omit<React.ComponentPropsWithoutRef<'input'>, 'size'> {
+  extends Omit<React.ComponentProps<'input'>, 'size'> {
   label: string;              // required: no field without a label
   hideLabel?: boolean;        // label visually hidden but still accessible
   description?: string;       // helper text
   error?: string;             // if present, the field is invalid
   // value / defaultValue / onChange: the input's native ones
 }
-// ref → the <input>
+// ref → the <input> (a regular prop in React 19)
 ```
 
 ## Requirements
@@ -74,14 +74,14 @@ Entender de verdad controlado vs. no controlado (quién es dueño del valor), y 
 
 ```ts
 interface TextFieldProps
-  extends Omit<React.ComponentPropsWithoutRef<'input'>, 'size'> {
+  extends Omit<React.ComponentProps<'input'>, 'size'> {
   label: string;              // obligatorio: no hay campo sin label
   hideLabel?: boolean;        // label visualmente oculto pero accesible
   description?: string;       // helper text
   error?: string;             // si existe, el campo es inválido
   // value / defaultValue / onChange: los nativos del input
 }
-// ref → el <input>
+// ref → el <input> (prop normal en React 19)
 ```
 
 ## Requisitos
